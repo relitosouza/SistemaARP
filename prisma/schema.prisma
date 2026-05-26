@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Arp {
+  id                    String   @id @default(uuid())
+  numero                String
+  ano                   String
+  objeto                String
+  fornecedor            String
+  inicioVigencia        DateTime
+  finalVigencia         DateTime
+  
+  renovacao             Boolean  @default(false)
+  situacaoRenovacao     String?
+  
+  novoProcesso          Boolean  @default(false)
+  numeroPA              String?
+  justificativaProcesso String?
+  
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model Secretaria {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
+  ativo     Boolean  @default(true)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HistoricoAlerta {
+  id            String   @id @default(uuid())
+  arpId         String
+  tipoAlerta    String   // "INICIO", "6_MESES", "9_MESES", "QUINZENAL_FINAL"
+  dataEnvio     DateTime @default(now())
+  destinatarios String
+}
