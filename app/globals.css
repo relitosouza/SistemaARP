@@ -49,10 +49,10 @@
   --color-on-secondary: #ffffff;
   --color-primary-fixed: #d6e3ff;
 
-  --radius-default: 0.125rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.5rem;
-  --radius-full: 0.75rem;
+  --radius-default: 0px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  --radius-full: 9999px;
 
   --font-body-sm: "Inter", sans-serif;
   --font-body-md: "Inter", sans-serif;
@@ -103,6 +103,29 @@
 
   --spacing-margin-desktop: 2rem;
   --spacing-container-max-width: 1200px;
+
+  --animate-fade-in-up: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 @utility material-symbols-outlined {
@@ -115,4 +138,25 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+@utility bg-grid-pattern {
+  background-image: radial-gradient(var(--color-outline-variant) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@utility anim-delay-100 {
+  animation-delay: 100ms;
+}
+
+@utility anim-delay-200 {
+  animation-delay: 200ms;
+}
+
+@utility anim-delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility anim-delay-400 {
+  animation-delay: 400ms;
 }

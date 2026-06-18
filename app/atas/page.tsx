@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import AtasClient from "./AtasClient";
+import { Suspense } from "react";
 
 export default async function AtasPage() {
   const atas = await prisma.arp.findMany({
@@ -15,5 +16,9 @@ export default async function AtasPage() {
     updatedAt: ata.updatedAt.toISOString(),
   }));
 
-  return <AtasClient initialAtas={serializedAtas} />;
+  return (
+    <Suspense fallback={<div className="text-center py-10 font-body-md text-outline">Carregando atas de registro...</div>}>
+      <AtasClient initialAtas={serializedAtas} />
+    </Suspense>
+  );
 }

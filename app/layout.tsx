@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Gestão ARP - Prefeitura Municipal",
@@ -21,7 +22,9 @@ export default function RootLayout({
       </head>
       <body className="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
         <div className="flex min-h-screen">
-          <Sidebar />
+          <Suspense fallback={<div className="hidden md:block w-64 bg-[#080c14] h-screen"></div>}>
+            <Sidebar />
+          </Suspense>
           <main className="flex-grow flex flex-col min-w-0">
             <Header />
             <div className="p-margin-desktop max-w-container-max-width mx-auto w-full space-y-8">

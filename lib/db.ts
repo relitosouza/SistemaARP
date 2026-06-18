@@ -13,7 +13,7 @@ if (typeof window === "undefined") {
   prismaInstance = globalForPrisma.prisma || new PrismaClient({ adapter, log: ["query"] });
   if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prismaInstance;
 } else {
-  prismaInstance = {} as any;
+  prismaInstance = {} as unknown as PrismaClient;
 }
 
 export const prisma = prismaInstance;

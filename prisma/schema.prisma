@@ -16,6 +16,13 @@ model Arp {
   inicioVigencia        DateTime
   finalVigencia         DateTime
   
+  dataPublicacao        DateTime?
+  dataAssinatura        DateTime?
+  possuiAnexo           Boolean  @default(false)
+  modalidade            String?
+  numeroLicitacao       String?
+  anoLicitacao          String?
+  
   renovacao             Boolean  @default(false)
   situacaoRenovacao     String?
   
@@ -28,10 +35,13 @@ model Arp {
 }
 
 model Secretaria {
-  id        String   @id @default(uuid())
-  nome      String
-  email     String   @unique
-  ativo     Boolean  @default(true)
+  id                String   @id @default(uuid())
+  nome              String
+  email             String   @unique
+  responsavel       String?
+  emailsSecundarios String?
+  alertasCriticos   Boolean  @default(true)
+  ativo             Boolean  @default(true)
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
